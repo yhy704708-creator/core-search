@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تسجيل الدخول — Core</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png?v=0.1.28">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=0.1.28">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=0.1.28">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f0f4f9;--card:#ffffff;--ink:#1f1f1f;--sub:#444746;--accent:#0b57d0;--bar-bg:#d3e3fd}
+@media(prefers-color-scheme:dark){:root{--bg:#131314;--card:#1e1f20;--ink:#e3e3e3;--sub:#c4c7c5;--accent:#a8c7fa;--bar-bg:#1f3760}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;font-family:"IBM Plex Sans Arabic","Figtree",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+.card{position:relative;width:min(100%,410px);background:var(--card);border-radius:28px;padding:44px 36px 38px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.06)}
+@media(prefers-color-scheme:dark){.card{box-shadow:0 18px 48px rgba(0,0,0,.42)}}
+.top-bar{position:absolute;inset:0 0 auto 0;height:4px;background:var(--bar-bg);overflow:hidden}
+.top-bar::after{content:"";position:absolute;inset:0 auto 0 0;width:44%;background:linear-gradient(90deg,#1776fa,#25b243,#ff9f03,#e3511a);border-radius:99px;animation:slide 1.15s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes slide{0%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
+.mark{width:52px;height:52px;object-fit:contain;margin-bottom:2px}
+.title{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.msg{margin:0;font-size:14.5px;font-weight:400;color:var(--sub);line-height:1.65}
+.retry{display:none;margin-top:8px;height:40px;padding:0 24px;border-radius:999px;background:var(--accent);color:var(--bg);text-decoration:none;font-size:14px;font-weight:600;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar" id="bar"></div>
+  <img class="mark" src="/assets/img/core-c.png?v=0.1.28" alt="Core" width="52" height="52">
+  <h1 class="title">حساب Core</h1>
+  <p class="msg" id="msg">جارٍ التحقّق وتأمين جلستك…</p>
+  <a class="retry" id="back" href="/">العودة إلى Core</a>
+</div>
+<script>
+(async () => {
+  const E = window.CORE_ENGINE;
+  const ENGINE_BASE = (typeof E === 'string' ? E : (E && E.base)) || 'https://core-engine.yhy878201.workers.dev';
+  const PALETTE = ['#7b1fa2','#1976d2','#00796b','#e65100','#5d4037','#c2185b','#303f9f'];
+  const msg = document.getElementById('msg');
+  const bar = document.getElementById('bar');
+  const back = document.getElementById('back');
+  const p = new URLSearchParams(location.search);
+  const code = p.get('code');
+  const state = p.get('state');
+
+  const pickColor = (seed) => {
+    let h = 0;
+    const s = String(seed || 'core');
+    for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    return PALETTE[Math.abs(h) % PALETTE.length];
+  };
+
+  const upsertAccount = (userObj, token) => {
+    const u = userObj && typeof userObj === 'object' ? userObj : {};
+    const rawUser = String(u.username || u.handle || u.login || u.email || u.id || '').trim();
+    const cleanUsername = rawUser.replace(/@.*$/, '').replace(/^@+/, '') || ('user_' + Date.now().toString(36).slice(-4));
+    const id = String(u.id || u.sub || cleanUsername).trim();
+    const name = String(u.name || u.displayName || u.fullName || cleanUsername || 'Core User').trim();
+    const avatar = String(u.avatar || u.picture || u.photo || u.avatarUrl || u.avatar_url || u.image || u.photoURL || '').trim();
+    let list = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem('core.accounts.v1') || '[]');
+      if (Array.isArray(parsed)) list = parsed;
+    } catch {}
+    const idx = list.findIndex(a => a && (a.id === id || (a.username && a.username.toLowerCase() === cleanUsername.toLowerCase())));
+    const entry = {
+      id,
+      username: cleanUsername,
+      name,
+      avatar,
+      color: (idx >= 0 && list[idx].color) ? list[idx].color : pickColor(id || cleanUsername),
+      token,
+      lastActiveAt: Date.now()
+    };
+    if (idx >= 0) list[idx] = Object.assign({}, list[idx], entry);
+    else list.unshift(entry);
+    localStorage.setItem('core.accounts.v1', JSON.stringify(list.slice(0, 12)));
+    localStorage.setItem('core.activeAccountId', id);
+    localStorage.setItem('core.token', token);
+  };
+
+  // A silent sign in that Core Account refused: go home quietly and stay quiet
+  // for a day instead of bouncing the visitor again.
+  if (!code || !state) {
+    if (p.get('error')) {
+      location.replace('/');
+      return;
+    }
+    bar.style.display = 'none';
+    msg.textContent = 'رابط تسجيل الدخول غير مكتمل.';
+    back.style.display = 'inline-flex';
+    return;
+  }
+
+  try {
+    const r = await fetch(ENGINE_BASE + '/v1/auth/core-account/exchange', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code, state })
+    });
+    const data = await r.json().catch(() => null);
+    if (!r.ok || !data || !data.token) {
+      bar.style.display = 'none';
+      msg.textContent = 'تعذّر إكمال تسجيل الدخول. يرجى المحاولة مرة أخرى.';
+      back.style.display = 'inline-flex';
+      return;
+    }
+
+    let profile = data.user || null;
+    if (!profile) {
+      try {
+        const meRes = await fetch(ENGINE_BASE + '/v1/me', {
+          headers: { 'Authorization': 'Bearer ' + data.token }
+        });
+        const meJson = await meRes.json().catch(() => null);
+        if (meRes.ok && meJson && meJson.user) profile = meJson.user;
+      } catch {}
+    }
+
+    upsertAccount(profile || {}, data.token);
+    const next = (typeof data.next === 'string' && data.next.startsWith('/')) ? data.next : '/';
+    location.replace(next);
+  } catch {
+    bar.style.display = 'none';
+    msg.textContent = 'حدث خطأ في الاتصال بالخادم.';
+    back.style.display = 'inline-flex';
+  }
+})();
+</script>
+</body>
+</html>

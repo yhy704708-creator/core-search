@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-core-base="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هذه الصفحة غير موجودة — Core</title>
+<meta name="description" content="هذه الصفحة غير موجودة على Core.">
+<meta name="application-name" content="Core">
+<meta name="theme-color" content="#f6f8fd">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/img/favicon-48.png?v=0.2.1" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png?v=0.2.1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=0.2.1">
+<link rel="manifest" href="/site.webmanifest?v=0.2.1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/pages/11-notfound-and-diagnostics.css?v=0.2.1">
+<style>
+  :root {
+    --bg: #f6f8fd;
+    --card: rgba(255, 255, 255, 0.92);
+    --ink: #172033;
+    --mute: #5c667a;
+    --line: rgba(15, 23, 42, 0.1);
+    --blue: #1769e0;
+  }
+  [data-mode="dark"] {
+    --bg: #0b1020;
+    --card: rgba(20, 26, 42, 0.92);
+    --ink: #f1f5f9;
+    --mute: #94a3b8;
+    --line: rgba(255, 255, 255, 0.12);
+    --blue: #4f94ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: "IBM Plex Sans Arabic", "Figtree", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body data-mode="light" data-view="404" class="notfound-on">
+<main id="v-notfound" class="page nf-page" aria-label="هذه الصفحة غير موجودة">
+  <div class="nf-card">
+    <div class="nf-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M12 8v4.5"/>
+        <circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <span class="nf-badge" id="nfBadge">خطأ 404</span>
+    <h1 class="nf-title" id="nfTitle">هذه الصفحة غير موجودة</h1>
+    <p class="nf-desc" id="nfDesc">الرابط الذي فتحته لا يطابق أي صفحة موجودة في Core. تأكد من الرابط أو ارجع إلى الصفحة الرئيسية أو قم بتحديث الصفحة.</p>
+    <code class="nf-path" id="nfPath"></code>
+    <div class="nf-actions">
+      <a class="nf-btn nf-btn-primary" href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h5v-6h4v6h5V9"/></svg>
+        <span id="nfHome">الرجوع للصفحة الرئيسية</span>
+      </a>
+      <button type="button" class="nf-btn nf-btn-secondary" id="nfReloadBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span id="nfReload">تحديث الصفحة</span>
+      </button>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  try {
+    var savedTheme = localStorage.getItem('theme') || '';
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      document.body.setAttribute('data-mode', 'dark');
+    }
+    var explicitManual = localStorage.getItem('core:lang:manual') === '1';
+    var explicitLang = (localStorage.getItem('lang') || '').toLowerCase().split('-')[0];
+    if (explicitManual && explicitLang && explicitLang !== 'ar') {
+      document.documentElement.lang = 'en';
+      document.documentElement.dir = 'ltr';
+      document.title = 'This page does not exist — Core';
+      document.getElementById('nfBadge').textContent = '404';
+      document.getElementById('nfTitle').textContent = 'This page does not exist';
+      document.getElementById('nfDesc').textContent = 'The link you opened does not match any page on Core. Check the address, return to the home page, or reload.';
+      document.getElementById('nfHome').textContent = 'Back to Home';
+      document.getElementById('nfReload').textContent = 'Reload Page';
+    }
+  } catch (e) {}
+  var pathEl = document.getElementById('nfPath');
+  if (pathEl) {
+    pathEl.textContent = location.pathname + (location.search || '');
+  }
+  var reloadBtn = document.getElementById('nfReloadBtn');
+  if (reloadBtn) {
+    reloadBtn.addEventListener('click', function () {
+      location.reload();
+    });
+  }
+})();
+</script>
+</body>
+</html>

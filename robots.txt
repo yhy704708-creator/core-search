@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://search.core.kz.ci/sitemap.xml
