@@ -22,9 +22,17 @@ const ROUTES = {
     path: '/',
     title: 'Core Search — Search, Core AI, Images, Video & Audio',
     description:
-      'Core Search brings unified web search, Core AI, Categories, Images, Video, Audio, Islamic search, Research and a distraction-free reader into one fast workspace.',
+      'Core Search brings unified web search, Core AI, Categories, Images, Video, Audio, Islamic search, Weather, Research and a distraction-free reader into one fast workspace.',
     bodyClass: 'on-home',
     activeMain: 'v-home',
+  },
+  more: {
+    path: '/more/',
+    title: 'Search Sections — Core Search',
+    description:
+      'Explore all specialized Core Search sections: Core AI, Categories, Search Image, Search Video, Search Islamic, Search Audio, Weather, Visual Search, Research & Science and Network Trace.',
+    bodyClass: 'more-on',
+    activeMain: 'v-more',
   },
   research: {
     path: '/research/',

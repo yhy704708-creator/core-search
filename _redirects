@@ -31,6 +31,8 @@
 /visual/            /search/?tab=visual               301
 /search/visual      /search/?tab=visual               301
 /research           /research/                        301
+/more               /more/                            301
+/weather            /weather/                         301
 /research/paper     /research/                        200
 /research/paper/    /research/                        200
 /account            /account/                         301

@@ -125,7 +125,7 @@
 </svg>
 <div class="wp" id="wp"></div>
 <header>
-  <button class="gridbtn" id="gridBtn" aria-label="Apps launcher">
+  <button class="gridbtn" id="gridBtn" data-core-launcher aria-label="Apps launcher">
     <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor"><g id="d"><circle cx="4" cy="4" r="2.4"/><circle cx="13" cy="4" r="2.4"/><circle cx="22" cy="4" r="2.4"/></g><use href="#d" y="9"/><use href="#d" y="18"/></svg>
   </button>
   <span class="vr hd"></span>
@@ -203,7 +203,7 @@
 <dialog id="im11-detail" aria-labelledby="im-detail-title"></dialog>
 <section id="v-trace" aria-label="Core Trace" hidden></section>
 <main id="v-read" class="sr-ui" aria-label="Core Reader"></main>
-<main class="sr-ui" id="v-weather" aria-label="Core Weather" hidden><div class="wa-bar"><div class="wa-word"><span id="wa-brandmark"></span><h1>Core Weather</h1></div><a href="/" data-route="#/" id="wa-back">Core</a></div><form id="wa-form" class="wa-tools"><div class="wa-field"><span id="wa-search-icon"></span><input id="wa-q" type="search" dir="auto" enterkeyhint="search" maxlength="170" autocomplete="off" required><button type="submit" id="wa-submit"></button></div><button type="button" id="wa-locate"></button></form><p id="wa-feedback" role="status"></p><div id="wa-choices"></div><div id="wa-output"></div><footer id="wa-note"></footer></main>
+<main class="sr-ui" id="v-weather" aria-label="Weather Search" hidden><div class="wa-bar"><div class="wa-word"><span id="wa-brandmark"></span><h1 id="wa-title">Search Weather</h1></div><form id="wa-form" class="wa-tools"><div class="wa-field"><span id="wa-search-icon"></span><input id="wa-q" type="search" dir="auto" enterkeyhint="search" maxlength="170" autocomplete="off" required><button type="submit" id="wa-submit"></button></div><button type="button" id="wa-locate"></button></form><a href="/" data-route="#/" id="wa-back">Home</a></div><p id="wa-feedback" role="status"></p><div id="wa-choices"></div><div id="wa-output"></div><footer id="wa-note"></footer></main>
 <dialog id="at-dialog" class="p8-ui" aria-labelledby="at-dialog-title"><div class="p8-shell"><div class="p8-top"><h2 id="at-dialog-title"></h2><button id="at-close" type="button" class="p8-close" aria-label="Close">×</button></div><div class="p8-scroll" id="at-dialog-body"></div></div></dialog>
 <dialog class="ash10" id="helper10" aria-labelledby="helper10-title"><h3 id="helper10-title"></h3><p id="helper10-info"></p><button id="helper10-poly" type="button"></button><label><input type="checkbox" id="helper10-horde"> <span id="helper10-hlabel"></span></label><p role="status" id="helper10-note"></p><button class="primary" id="helper10-close" type="button"></button></dialog>
 <dialog id="p8-dialog" class="p8-ui" aria-labelledby="p8-title"><div class="p8-shell">
@@ -4070,16 +4070,6 @@
 </main>
 
 <footer id="core-site-footer" class="core-site-footer" hidden></footer>
-<div id="launcher" aria-hidden="true" data-core="core-launcher">
-  <button type="button" class="lback" id="lback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span data-i="back">Back</span></button>
-  <form class="lsearch" id="lform" role="search">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
-    <input id="lq" type="search" autocomplete="off" placeholder="Search across Core…" aria-label="Search">
-    <button class="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
-  </form>
-  <div class="lgrid" id="lgrid" data-core="core-app-grid"></div>
-  <div class="lfoot"><a href="https://core.kz.ci/apps/" data-i="apps">Apps</a><a href="https://core.kz.ci/about/" data-i="about">About Core</a></div>
-</div>
 <div class="tools glass">
   <button class="ibtn" id="themeBtn" aria-label="Light / dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg></button>
   <span class="vr"></span>
@@ -4104,28 +4094,18 @@
   </div>
   <input type="file" id="file" accept="image/*" hidden>
 </dialog>
-<div id="scMoreOverlay" class="sc-more-overlay" aria-hidden="true">
-  <div class="sc-more-shell">
-    <header class="sc-more-head">
-      <button type="button" class="sc-more-back" id="scMoreBack">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-        <span data-i="back">Back</span>
-      </button>
-      <div class="sc-more-titles">
-        <h2 data-i="scMoreTitle">Search Categories &amp; Tools</h2>
-        <p data-i="scMoreSub">Every specialized search lens in one place — more sections arriving soon.</p>
-      </div>
-      <span class="sc-more-badge" data-i="scMoreBadge">Core Search</span>
-    </header>
-    <div class="sc-more-grid" id="scMoreGrid"></div>
-    <footer class="sc-more-foot">
-      <a href="#/search?tab=categories" data-route="#/search?tab=categories" class="sc-more-all" id="scMoreOpenCats">
-        <span data-i="scOpenFullDir">Open full Categories directory</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
-      </a>
-    </footer>
-  </div>
-</div>
+<main id="v-more" class="sc-launcher-page" aria-label="Search sections" hidden>
+  <button type="button" class="sc-home-back" id="scHomeBack">
+    <svg class="sc-tri" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M9 2.2 2.6 6 9 9.8Z"/></svg>
+    <span data-i="footHome">Home</span>
+  </button>
+  <form class="lsearch sc-lsearch" id="scMoreForm" role="search" autocomplete="off">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+    <input id="scMoreQ" type="search" dir="auto" autocomplete="off" placeholder="Search across Core…" aria-label="Search">
+    <button class="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+  </form>
+  <div class="sc-launcher-grid" id="scMoreGrid"></div>
+</main>
 <script defer src="/assets/js/vendor/markdown-it.js"></script>
 <script defer src="/assets/js/vendor/jspdf.umd.js"></script>
 <script defer src="/assets/js/vendor/jszip.min.js"></script>

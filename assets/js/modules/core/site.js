@@ -72,7 +72,7 @@ const CoreRoute = (() => {
     'libraries',
     'notfound',
   ];
-  const ALIAS = { deep: 'ai', '': 'home', '/': 'home', '404': 'notfound', '404.html': 'notfound' };
+  const ALIAS = { deep: 'ai', '': 'home', '/': 'home', 404: 'notfound', '404.html': 'notfound' };
   const isLocalFile = () =>
     /^(file|content|blob|about):$/i.test(location.protocol) ||
     document.documentElement.hasAttribute('data-core-standalone');
@@ -220,7 +220,8 @@ const CoreRoute = (() => {
     else if (isLocalFile()) current = '#/';
     else current = hashFor(location.pathname, location.search);
     const resolvedView = viewOf(current);
-    lastPath = resolvedView === 'notfound' ? location.pathname + (location.search || '') : pathFor(current);
+    lastPath =
+      resolvedView === 'notfound' ? location.pathname + (location.search || '') : pathFor(current);
     if (location.hash && !isLocalFile() && resolvedView !== 'notfound') {
       /* upgrade a valid legacy "#/view" address to the clean path */
       try {
@@ -552,6 +553,7 @@ const CorePage = (() => {
     'favorites',
     'developers',
     'libraries',
+    'more',
     'notfound',
   ];
   function locale() {

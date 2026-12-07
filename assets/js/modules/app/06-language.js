@@ -11,11 +11,14 @@ if (!Locale11.codes.includes(lang)) lang = 'en';
 function applyLang() {
   const t = T[lang] || T.en;
   document.documentElement.lang = lang;
+  if ($('#scHub')) $('#scHub').dir = isRtlLang() ? 'rtl' : 'ltr';
+  if ($('#v-more')) $('#v-more').dir = isRtlLang() ? 'rtl' : 'ltr';
   $$('[data-i]').forEach((e) => {
     if (e.dataset.coreAvatarActive === '1') return;
     if (t[e.dataset.i] !== undefined) e.textContent = t[e.dataset.i];
   });
-  $('#q').placeholder = $('#lq').placeholder = t.ph;
+  $('#q').placeholder = t.ph;
+  if ($('#lq')) $('#lq').placeholder = t.ph;
   const labels =
     lang === 'ar'
       ? {
@@ -54,7 +57,7 @@ function applyLang() {
   $('#goBtn').title = X11('Search');
   $('#goBtn').setAttribute('aria-label', $('#goBtn').title);
   $('#q').setAttribute('aria-label', X11('Search'));
-  $('#lq').setAttribute('aria-label', X11('Search'));
+  if ($('#lq')) $('#lq').setAttribute('aria-label', X11('Search'));
   $('#langBtn').setAttribute('aria-expanded', 'false');
   $$('#lmenu button').forEach((b) => b.classList.toggle('on', b.dataset.c === lang));
   const nfEl = $('#v-notfound');

@@ -134,15 +134,17 @@ $('#form').addEventListener('click', (e) => {
   if (e.target === $('#form')) input.focus();
 });
 $('#deepBtn').onclick = () => go('deep', input.value);
-$('#lform').onsubmit = (e) => {
-  e.preventDefault();
-  const q = $('#lq').value.trim();
-  setLauncher(false);
-  if (q) {
-    input.value = q;
-    go('search', q);
-  }
-};
+if ($('#lform')) {
+  $('#lform').onsubmit = (e) => {
+    e.preventDefault();
+    const q = $('#lq') ? $('#lq').value.trim() : '';
+    setLauncher(false);
+    if (q) {
+      input.value = q;
+      go('search', q);
+    }
+  };
+}
 $('#goBtn').addEventListener('pointerdown', (e) => e.preventDefault());
 $('#deepBtn').addEventListener('pointerdown', (e) => e.preventDefault());
 
