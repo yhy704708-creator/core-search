@@ -872,28 +872,18 @@ const CoreWeather = (() => {
   }
   function labels() {
     screen.dir = dir();
-    const titleEl = $('#wa-title');
-    if (titleEl) {
-      titleEl.textContent = L('الطقس والمناخ', 'Search Weather');
-      titleEl.parentElement.dir = dir();
-    }
-    $('#wa-back').innerHTML =
-      '<svg class="wa-tri" width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M9 2.2 2.6 6 9 9.8Z"/></svg>' +
-      `<span>${E(L('الرئيسية', 'Home'))}</span>`;
-    $('#wa-back').setAttribute('aria-label', L('الرئيسية', 'Home'));
+    $('#wa-back').innerHTML = I('arrow') + '<bdi>Core</bdi>';
+    $('#wa-back').setAttribute('aria-label', L('الرئيسية', 'Core home'));
     $('#wa-brandmark').innerHTML =
-      '<img class="wx10icon" src="/assets/img/img-391cdce1a46d.png" alt="">';
+      '<img class="wx10icon" src="https://ik.imagekit.io/1lbs7ykk4/core_asset_29_RO1D4p6z5.webp" alt="">';
     $('#wa-search-icon').innerHTML = I('search');
-    $('#wa-q').placeholder = L(
-      'ابحث عن مدينة أو منطقة لمعرفة الطقس…',
-      'Search a city or place for weather…',
-    );
+    $('#wa-q').placeholder = L('ابحث عن مدينة أو عنوان', 'Search for a city or address');
     $('#wa-q').setAttribute('aria-label', $('#wa-q').placeholder);
     $('#wa-submit').textContent = L('بحث', 'Search');
     $('#wa-locate').innerHTML = I('gps') + `<span>${E(L('موقعي', 'My location'))}</span>`;
     $('#wa-note').textContent = L(
-      'بيانات الطقس والمناخ تُجلب مباشرة لكل مدينة حسب التوقيت المحلي.',
-      'Weather and climate forecasts are fetched live per city and local time.',
+      'التوقيت والوحدات كما يحددهما المصدر لكل مكان.',
+      'Times and units are shown for each location and source.',
     );
   }
   function draw() {
@@ -1031,12 +1021,6 @@ const CoreWeather = (() => {
   };
   Hub.on((p) => {
     if (p === packet) draw();
-  });
-  window.addEventListener('core-lang-change', () => {
-    if (screen && !screen.hidden) {
-      labels();
-      draw();
-    }
   });
   return { open, cancel, bridge };
 })();

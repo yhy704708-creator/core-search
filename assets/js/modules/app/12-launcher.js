@@ -1,15 +1,24 @@
 /* --- modules/app/12-launcher.js --- */
-/* Legacy #launcher removed on Core Search — top grid button uses CoreLauncher library directly. */
 let lo = false;
-function setLauncher() {
-  lo = false;
+function setLauncher(v) {
+  lo = v;
+  if (v) renderApps(true);
+  document.body.classList.toggle('lo', v);
+  $('#launcher').setAttribute('aria-hidden', !v);
+  applyBg();
+  if (v && !matchMedia('(max-width:720px)').matches) setTimeout(() => $('#lq').focus(), 350);
 }
+$('#gridBtn').onclick = () => setLauncher(!lo);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    const lm = $('#lmenu');
-    if (lm) lm.classList.remove('open');
+    setLauncher(false);
+    $('#lmenu').classList.remove('open');
   }
 });
+$('#launcher').addEventListener('click', (e) => {
+  if (e.target.id === 'launcher') setLauncher(false);
+});
+$('#lback').onclick = () => setLauncher(false);
 
 /* ===== routing ===== */
 /* Home appearance controls: visible only while the home page is at rest at the top. */

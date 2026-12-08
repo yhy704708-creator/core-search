@@ -26,7 +26,6 @@ const VIEWS = [
   'favorites',
   'developers',
   'libraries',
-  'more',
   'notfound',
 ];
 const UTIL_VIEWS = new Set([
@@ -139,13 +138,11 @@ function route() {
 
   if (id === 'home' && !search) {
     input.value = '';
-    if ($('#scHub')) $('#scHub').dir = isRtlLang() ? 'rtl' : 'ltr';
     renderApps(true);
   }
 
   document.body.classList.toggle('wx-on', id === 'weather');
   document.body.classList.toggle('rd-on', id === 'read');
-  document.body.classList.toggle('more-on', id === 'more');
   document.body.classList.toggle('sr-on', search);
   document.body.classList.toggle('sr-context', context);
   document.body.classList.toggle('with-ai', id === 'ai');
@@ -195,15 +192,7 @@ function route() {
   } else {
     scrollTo(0, 0);
     if (id === 'ai') CoreAI.open(params);
-    else if (id === 'more') {
-      const vMore = $('#v-more');
-      if (vMore) vMore.dir = isRtlLang() ? 'rtl' : 'ltr';
-      renderApps(true);
-      document.title = CorePage.title(isRtlLang() ? 'أقسام البحث' : 'Search sections');
-      if (!matchMedia('(max-width:720px)').matches) {
-        setTimeout(() => $('#scMoreQ')?.focus(), 180);
-      }
-    } else if (id === 'weather') CoreWeather.open(params);
+    else if (id === 'weather') CoreWeather.open(params);
     else if (id === 'visual') Visual11.open(params);
     else if (id === 'read') Reader11.open(params);
     else if (id === 'research' && typeof Research11 !== 'undefined') Research11.open(params, sub);
