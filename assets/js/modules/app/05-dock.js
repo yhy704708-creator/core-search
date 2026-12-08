@@ -60,20 +60,12 @@ const SC_TRACE_SVG =
 
 /* 6 Primary Search Section Cards shown under the search bar (3x2 desktop/tablet, 2x2+More or 2-col mobile) */
 const SEARCH_HUB_CARDS = [
-  { id: 'categories', i18n: 'cats', n: 'Categories', svg: SC_CATS_SVG, action: 'categories' },
-  {
-    id: 'ai',
-    i18n: 'aiCard',
-    n: 'Core AI',
-    subI18n: 'aiCardSub',
-    sub: 'Core Search',
-    svg: SC_AI_SVG,
-    action: 'ai',
-  },
-  { id: 'images', i18n: 'imagesCard', n: 'Images', svg: SC_IMAGES_SVG, action: 'images' },
-  { id: 'videos', i18n: 'videosCard', n: 'Videos', svg: SC_VIDEO_SVG, action: 'videos' },
-  { id: 'audio', i18n: 'audioCard', n: 'Audio', svg: SC_AUDIO_SVG, action: 'audio' },
-  { id: 'islam', i18n: 'islamic', n: 'Islamic Search', svg: ISLAM_SVG, action: 'islam' },
+  { id: 'categories', n: 'Categories', svg: SC_CATS_SVG, action: 'categories' },
+  { id: 'ai', n: 'Core AI', sub: 'Core Search', svg: SC_AI_SVG, action: 'ai' },
+  { id: 'images', n: 'Search Image', svg: SC_IMAGES_SVG, action: 'images' },
+  { id: 'videos', n: 'Search Video', svg: SC_VIDEO_SVG, action: 'videos' },
+  { id: 'audio', n: 'Search Audio', svg: SC_AUDIO_SVG, action: 'audio' },
+  { id: 'islam', n: 'Search Islamic', svg: ISLAM_SVG, action: 'islam' },
 ];
 
 /* Extended Search Sections inside the dedicated More Categories overlay (#scMoreOverlay) */
@@ -191,7 +183,7 @@ function scCardEl(item, compact = false) {
 
   const title = document.createElement('strong');
   title.className = 'sc-card-title';
-  title.dataset.i = item.i18n;
+  if (item.i18n) title.dataset.i = item.i18n;
   title.textContent = item.n;
   body.append(title);
 

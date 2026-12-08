@@ -4791,12 +4791,15 @@ body.notfound-on {
 }
 .sm .sc-hub{display:none}
 
-/* 3 columns x 2 rows on Desktop & Tablet */
+/* 4 across on desktop, 3 on tablet, 2 on a phone */
 .sc-cards-grid{
   width:100%;
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:14px;
+}
+@media (max-width:960px){
+  .sc-cards-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 /* Individual crisp white squarish-rectangular card */
@@ -4959,11 +4962,11 @@ html[lang=ar] .sc-more-chev{
   .sc-card{padding:18px 12px 16px;min-height:132px;border-radius:24px}
 }
 
-/* Phone layout: 3 compact columns x 2 rows (all 6 cards visible cleanly in row 1 & row 2) */
+/* Phone layout: two cards per row */
 @media (max-width:640px){
   .sc-hub{width:min(94vw,430px);gap:10px;margin-top:18px}
   .sc-cards-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:8px;
   }
   .sc-card{
