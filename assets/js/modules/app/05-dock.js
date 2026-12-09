@@ -244,7 +244,8 @@ function renderApps(translate) {
       `<span class="sc-more-ico">${coreIcon(MORE_SVG)}</span>` +
       `<span data-i="more">More</span>` +
       `<svg class="sc-more-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`;
-    moreBtn.onclick = () => setScMore(true);
+    // More opens the search categories launcher page (its own full page).
+    moreBtn.onclick = () => { location.href = '/categories/'; };
     moreWrap.append(moreBtn);
 
     hub.replaceChildren(cardsGrid, moreWrap);

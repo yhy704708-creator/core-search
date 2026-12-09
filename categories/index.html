@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تصنيفات البحث — Core</title>
+<meta name="description" content="كل تصنيفات البحث في Core في مكان واحد.">
+<meta name="application-name" content="Core">
+<meta name="theme-color" content="#0b0f24">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://search.core.kz.ci/categories/">
+<link rel="icon" href="/assets/img/favicon-48.png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --ink:#f2f5ff; --quiet:rgba(233,239,255,.72); --line:rgba(255,255,255,.16);
+    --glass:rgba(255,255,255,.09); --glass-2:rgba(255,255,255,.14);
+    --accent:#5b8cff; --r:20px;
+    --font:"IBM Plex Sans Arabic","Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; min-height:100dvh; font-family:var(--font); color:var(--ink);
+    background:#0b0f24; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  .bg{position:fixed; inset:0; z-index:-2; background:#0b0f24 url("/assets/img/cats-bg.jpg") center/cover no-repeat;}
+  .bg::after{content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(120% 90% at 50% -10%, rgba(20,28,60,.15), rgba(6,9,24,.86) 72%),
+      linear-gradient(180deg, rgba(6,9,24,.55), rgba(6,9,24,.86));
+  }
+  .wrap{position:relative; z-index:1; min-height:100dvh; display:flex; flex-direction:column; padding:18px clamp(14px,3vw,34px) 34px;}
+  header{display:flex; align-items:center; gap:10px}
+  .home{
+    display:inline-flex; align-items:center; gap:9px; height:42px; padding:0 16px;
+    border:1px solid var(--line); border-radius:999px; background:var(--glass); color:var(--ink);
+    font:600 14px/1 var(--font); cursor:pointer; backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%); transition:background .18s ease, transform .18s ease;
+    white-space:nowrap;
+  }
+  .home:hover{background:var(--glass-2)}
+  .home:active{transform:scale(.97)}
+  .tri{width:0; height:0; border-block:6px solid transparent; border-inline-start:10px solid currentColor; display:block; opacity:.9}
+  main{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(22px,4vh,38px); padding:clamp(20px,6vh,54px) 0}
+  .search{width:100%; max-width:760px; position:relative}
+  .search input{
+    width:100%; height:58px; padding:0 58px 0 22px; border-radius:999px;
+    border:1px solid var(--line); background:rgba(10,14,32,.55); color:var(--ink);
+    font:500 16px/1 var(--font); outline:none; backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%); transition:border-color .18s ease, background .18s ease;
+  }
+  .search input::placeholder{color:rgba(226,234,255,.5)}
+  .search input:focus{border-color:rgba(120,160,255,.75); background:rgba(12,17,38,.72)}
+  .search button{
+    position:absolute; inset-inline-start:8px; top:50%; transform:translateY(-50%);
+    width:42px; height:42px; border:0; border-radius:50%; background:linear-gradient(135deg,#4a7dff,#7a4dff);
+    color:#fff; display:grid; place-items:center; cursor:pointer;
+  }
+  .grid{
+    width:100%; max-width:1080px; display:grid; gap:12px;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+  .card{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+    padding:15px 8px 13px; border-radius:var(--r); border:1px solid var(--line);
+    background:var(--glass); color:var(--ink); text-decoration:none; min-height:96px;
+    backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%);
+    transition:transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .card:hover{background:var(--glass-2); border-color:rgba(255,255,255,.28); transform:translateY(-2px)}
+  .card:active{transform:scale(.98)}
+  .card svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; opacity:.95}
+  .card span{font:600 12px/1.25 var(--font); text-align:center; color:var(--quiet); white-space:nowrap}
+  @media (max-width:1100px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (max-width:860px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:560px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+    .search input{height:52px; font-size:15px; padding:0 52px 0 18px}
+    .search button{width:38px; height:38px; inset-inline-start:7px}
+    .card{min-height:88px; padding:13px 6px 11px}
+    .card span{font-size:11.5px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <button class="home" id="homeBtn" type="button" aria-label="الرئيسية">
+      <span class="tri" aria-hidden="true"></span><span>الرئيسية</span>
+    </button>
+  </header>
+
+  <main>
+    <form class="search" action="/search/" method="get" role="search">
+      <input type="search" name="q" placeholder="ابحث في Core" aria-label="ابحث في Core" autocomplete="off">
+      <button type="submit" aria-label="بحث">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.6 4.6"/></svg>
+      </button>
+    </form>
+
+    <nav class="grid" id="cats" aria-label="تصنيفات البحث"></nav>
+  </main>
+</div>
+
+<script>
+(function () {
+  var I = {
+    ai:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    all:'<circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.2 2.4 3.3 5.2 3.3 8.4S14.2 18 12 20.4C9.8 18 8.7 15.2 8.7 12S9.8 6 12 3.6Z"/>',
+    images:'<rect x="3.4" y="4.6" width="17.2" height="14.8" rx="3"/><circle cx="8.8" cy="10" r="1.6"/><path d="m4.4 17.2 4.9-4.6 3.4 3.1 3-2.7 4 3.9"/>',
+    videos:'<rect x="3.4" y="5.4" width="12.4" height="13.2" rx="3"/><path d="m17 10.6 3.2-1.9c.5-.3 1.1.1 1.1.7v5.2c0 .6-.6 1-1.1.7L17 13.4"/>',
+    audio:'<path d="M5 10v4M8.4 7.6v8.8M11.8 5.6v12.8M15.2 8.4v7.2M18.6 10.4v3.2"/>',
+    islam:'<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M16.6 12a4.6 4.6 0 1 1-1.5-3.4"/><circle cx="16.6" cy="12" r="1"/>',
+    science:'<path d="M9 3.6h6M10.4 3.6v5.2L5.8 17a2.4 2.4 0 0 0 2.1 3.6h8.2A2.4 2.4 0 0 0 18.2 17l-4.6-8.2V3.6"/><path d="M7.8 14.4h8.4"/>',
+    files:'<path d="M14 3.6H7.4A2.4 2.4 0 0 0 5 6v12a2.4 2.4 0 0 0 2.4 2.4h9.2A2.4 2.4 0 0 0 19 18V8.6Z"/><path d="M13.8 3.8V8.4H19"/>',
+    maps:'<path d="M12 21c4-4.6 6-8 6-10.4A6 6 0 0 0 6 10.6C6 13 8 16.4 12 21Z"/><circle cx="12" cy="10.4" r="2.2"/>',
+    finance:'<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4v9.2M14.6 9.6c-.5-.9-1.5-1.4-2.6-1.4-1.5 0-2.6.8-2.6 1.9s1.1 1.7 2.6 1.9c1.5.2 2.6.8 2.6 1.9s-1.1 1.9-2.6 1.9c-1.1 0-2.1-.5-2.6-1.4"/>',
+    news:'<rect x="3.4" y="4.8" width="13.4" height="14.4" rx="2.6"/><path d="M16.8 9.2h2.2a1.6 1.6 0 0 1 1.6 1.6v6.2a2 2 0 0 1-2 2H6.6"/><path d="M6.8 8.6h6.6M6.8 12h6.6M6.8 15.4h4.4"/>',
+    weather:'<circle cx="9.4" cy="9.6" r="3.4"/><path d="M9.4 3.4v1.6M3.4 9.6H5M5.2 5.4l1.1 1.1M13.6 5.4l-1.1 1.1"/><path d="M9 18.4h8.2a2.8 2.8 0 0 0 0-5.6 4 4 0 0 0-7.6 1.1A2.3 2.3 0 0 0 9 18.4Z"/>',
+    shopping:'<path d="M6.4 8.2h11.2l1.1 11a1.8 1.8 0 0 1-1.8 1.9H7.1a1.8 1.8 0 0 1-1.8-1.9Z"/><path d="M9.2 8.2V6.6a2.8 2.8 0 0 1 5.6 0v1.6"/>',
+    travel:'<path d="M20.4 6.6c-1-1-2.4-.8-3.6.1l-9 6.6-3.6-.7-1.6 1.6 4.6 2 2 4.6 1.6-1.6-.7-3.6 6.6-9c.9-1.2 1.1-2.6.1-3.6Z"/>',
+    education:'<path d="M3.4 9.6 12 5.4l8.6 4.2-8.6 4.2Z"/><path d="M7 11.6v4.2c0 1.6 2.2 2.8 5 2.8s5-1.2 5-2.8v-4.2"/>',
+    sports:'<circle cx="12" cy="12" r="8.4"/><path d="m12 7.4 3.4 2.5-1.3 4h-4.2l-1.3-4Z"/><path d="M12 3.6v3.8M4.4 9.8l3.9 1.6M19.6 9.8l-3.9 1.6M7.4 20.2l1.2-3.6M16.6 20.2l-1.2-3.6"/>',
+    tech:'<path d="m8.6 8.4-3.6 3.6 3.6 3.6M15.4 8.4l3.6 3.6-3.6 3.6M13.4 6.2l-2.8 11.6"/>',
+    outings:'<rect x="3.4" y="6.4" width="17.2" height="11.2" rx="2.6"/><path d="M8.6 6.4V4.8M15.4 6.4V4.8M3.4 10.8h17.2"/>',
+    jobs:'<rect x="3.4" y="7.6" width="17.2" height="11.4" rx="2.6"/><path d="M9 7.6V6.2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.4M3.4 12.6h17.2"/>',
+    estate:'<path d="m4.2 11 7.8-6.4 7.8 6.4"/><path d="M6.4 10.4V19h11.2v-8.6"/><path d="M10.4 19v-4.6h3.2V19"/>',
+    books:'<path d="M4.4 5.4A2 2 0 0 1 6.4 3.4H19v15.2H6.4a2 2 0 0 0-2 2Z"/><path d="M4.4 5.4v15.2"/><path d="M8.2 7.6h6.8"/>',
+    cars:'<path d="M5 16.4h14M6.6 16.4v1.8M17.4 16.4v1.8"/><path d="M4.6 16.4v-3.2l2-4.6a2 2 0 0 1 1.9-1.2h7a2 2 0 0 1 1.9 1.2l2 4.6v3.2"/><circle cx="7.8" cy="13.4" r=".9"/><circle cx="16.2" cy="13.4" r=".9"/>',
+    aviation:'<path d="M3.4 13.6 20.6 6.4l-4.4 13.2-3.6-4.6-3 .9-1-3.2Z"/>',
+    events:'<rect x="3.4" y="5.6" width="17.2" height="14.8" rx="2.6"/><path d="M8.4 3.6v3.6M15.6 3.6v3.6M3.4 10h17.2"/><path d="m10.4 14.4 1.6 1.6 3-3"/>',
+    law:'<path d="M12 4.2v15.6M6.4 19.8h11.2"/><path d="M5 8.4h14"/><path d="M7.4 8.4 5 14.2h4.8ZM16.6 8.4 14.2 14.2H19Z"/>',
+    communities:'<circle cx="9.4" cy="9.8" r="3"/><path d="M3.8 19.4c0-3 2.5-4.8 5.6-4.8s5.6 1.8 5.6 4.8"/><path d="M16 6.6a3 3 0 0 1 0 5.8M17.4 14.8c1.8.5 3 1.9 3 4.6"/>'
+  };
+  var CATS = [
+    ['ai','Core AI','/ai/'],
+    ['all','البحث العام','/search/'],
+    ['images','الصور','/search/?tab=images'],
+    ['videos','الفيديو','/search/?tab=videos'],
+    ['audio','الصوتيات','/search/?tab=audio'],
+    ['islam','البحث الإسلامي','/search/?tab=islam'],
+    ['science','الأبحاث والعلوم','/search/?tab=science'],
+    ['files','الملفات والمستندات','/search/?tab=files'],
+    ['maps','الخرائط والأماكن','/search/?tab=maps'],
+    ['finance','المال والأسواق','/search/?tab=finance'],
+    ['news','الأخبار','/search/?tab=news'],
+    ['weather','الطقس والمناخ','/search/?tab=weather'],
+    ['shopping','التسوّق والمنتجات','/search/?tab=shopping'],
+    ['travel','السفر والسياحة','/search/?tab=travel'],
+    ['education','التعليم والتعلّم','/search/?tab=education'],
+    ['sports','الرياضة','/search/?tab=sports'],
+    ['tech','التقنية والبرمجة','/search/?tab=tech'],
+    ['outings','الخروج والترفيه','/search/?tab=outings'],
+    ['jobs','الوظائف والعمل','/search/?tab=jobs'],
+    ['estate','العقارات','/search/?tab=estate'],
+    ['books','الكتب','/search/?tab=books'],
+    ['cars','السيارات','/search/?tab=cars'],
+    ['aviation','الطيران والنقل','/search/?tab=aviation'],
+    ['events','الفعاليات','/search/?tab=events'],
+    ['law','القانون والحكومة','/search/?tab=law'],
+    ['communities','المجتمعات والنقاشات','/search/?tab=communities']
+  ];
+  var host = document.getElementById('cats');
+  var frag = document.createDocumentFragment();
+  CATS.forEach(function (c) {
+    var a = document.createElement('a');
+    a.className = 'card';
+    a.href = c[2];
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (I[c[0]] || I.all) + '</svg><span>' + c[1] + '</span>';
+    frag.appendChild(a);
+  });
+  host.appendChild(frag);
+
+  document.getElementById('homeBtn').onclick = function () {
+    if (history.length > 1) history.back();
+    else location.href = '/';
+  };
+})();
+</script>
+</body>
+</html>
